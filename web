@@ -1,0 +1,1210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>VEXORA CUTS | Creative Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #080808;
+      --dark: #101010;
+      --gold: #d6ad62;
+      --light-gold: #f0d69d;
+      --white: #f5f2ec;
+      --grey: #a5a19a;
+      --border: rgba(214,173,98,0.22);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .container {
+      width: min(1180px, 90%);
+      margin: auto;
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .section-label {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .section-description {
+      color: var(--grey);
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 600px;
+      margin-top: 22px;
+    }
+
+    .gold-button {
+      display: inline-block;
+      padding: 15px 28px;
+      background: var(--gold);
+      color: #080808;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid var(--gold);
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .gold-button:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .outline-button {
+      display: inline-block;
+      padding: 15px 28px;
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: border-color 0.25s, color 0.25s;
+    }
+
+    .outline-button:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* NAVBAR */
+
+    header {
+      width: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(8,8,8,0.85);
+    }
+
+    .navbar {
+      min-height: 86px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 4px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #d5d0c7;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      color: var(--gold);
+      background: none;
+      border: none;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.75) 48%, rgba(0,0,0,0.35) 100%),
+        url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=2000&q=90')
+        center/cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, var(--black), transparent 35%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-top: 100px;
+      max-width: 780px;
+    }
+
+    .hero-tag {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 5px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 9vw, 112px);
+      line-height: 0.92;
+      letter-spacing: -4px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .hero-description {
+      color: #c0bbb2;
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 480px;
+      margin: 28px 0 34px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-bottom {
+      position: absolute;
+      z-index: 2;
+      bottom: 35px;
+      right: 5%;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    /* MARQUEE - STATIC TEXT STRIP */
+
+    .brand-strip {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #0d0d0d;
+      text-align: center;
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 3vw, 30px);
+      letter-spacing: 5px;
+    }
+
+    /* ABOUT */
+
+    section {
+      padding: 110px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .about-image {
+      position: relative;
+      border: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    .about-image img {
+      height: 530px;
+      filter: brightness(0.8);
+    }
+
+    .about-image::after {
+      content: "CREATIVITY / PRECISION / IMPACT";
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      color: white;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    .about-content p {
+      color: var(--grey);
+      font-size: 14px;
+      line-height: 2;
+      margin: 24px 0;
+    }
+
+    .about-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .about-point {
+      border-left: 2px solid var(--gold);
+      padding-left: 15px;
+    }
+
+    .about-point h4 {
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 7px;
+    }
+
+    .about-point span {
+      font-size: 11px;
+      color: var(--grey);
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: #0d0d0d;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-heading .section-description {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 38px 30px;
+      background: #111;
+      border: 1px solid var(--border);
+      min-height: 260px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      background: #17140f;
+    }
+
+    .service-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      color: var(--gold);
+      margin-bottom: 25px;
+    }
+
+    .service-card h3 {
+      font-size: 16px;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .service-card p {
+      font-size: 12px;
+      line-height: 1.9;
+      color: var(--grey);
+    }
+
+    /* PORTFOLIO */
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 50px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      overflow: hidden;
+      background: #151515;
+      border: 1px solid var(--border);
+    }
+
+    .portfolio-item img {
+      height: 360px;
+      filter: brightness(0.75);
+      transition: filter 0.3s;
+    }
+
+    .portfolio-item:hover img {
+      filter: brightness(1);
+    }
+
+    .portfolio-info {
+      padding: 22px;
+    }
+
+    .portfolio-info span {
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .portfolio-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    .portfolio-note {
+      color: var(--grey);
+      font-size: 11px;
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    /* SHOWREEL */
+
+    .showreel {
+      background:
+        linear-gradient(rgba(0,0,0,0.83), rgba(0,0,0,0.9)),
+        url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=85')
+        center/cover no-repeat;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .showreel h2 {
+      font-size: clamp(38px, 7vw, 85px);
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .showreel h2 span {
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+    }
+
+    .showreel p {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      margin: 25px 0 35px;
+    }
+
+    /* PROCESS */
+
+    .process {
+      background: #0d0d0d;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 50px;
+    }
+
+    .process-card {
+      padding: 30px 20px;
+      border-top: 1px solid var(--gold);
+      background: #111;
+    }
+
+    .process-card span {
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 35px;
+    }
+
+    .process-card h3 {
+      font-size: 13px;
+      margin: 18px 0 12px;
+      letter-spacing: 1px;
+    }
+
+    .process-card p {
+      color: var(--grey);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    /* CONTACT */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 70px;
+    }
+
+    .contact-details {
+      margin-top: 35px;
+    }
+
+    .contact-detail {
+      margin-bottom: 25px;
+    }
+
+    .contact-detail span {
+      display: block;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .contact-detail p,
+    .contact-detail a {
+      color: #d0cbc2;
+      font-size: 13px;
+    }
+
+    .contact-form {
+      padding: 35px;
+      background: #101010;
+      border: 1px solid var(--border);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: #080808;
+      color: white;
+      border: 1px solid #29251e;
+      outline: none;
+      font-size: 12px;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .contact-form textarea {
+      height: 130px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 45px 0 25px;
+      background: #050505;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      padding-bottom: 30px;
+    }
+
+    .footer-text {
+      color: var(--grey);
+      font-size: 11px;
+      line-height: 1.8;
+      margin-top: 12px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: #777;
+      font-size: 10px;
+    }
+
+    /* WHATSAPP BUTTON */
+
+    .whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 200;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #25d366;
+      color: white;
+      font-size: 25px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 18px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .navbar {
+        min-height: 72px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: #080808;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 90vh;
+        background-position: 60% center;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-bottom {
+        display: none;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .services-grid,
+      .portfolio-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image img {
+        height: 350px;
+      }
+
+      .about-points {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-form {
+        padding: 22px;
+      }
+
+      .footer-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .brand-strip {
+        letter-spacing: 2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="logo">VEXORA <span>CUTS.</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-tag">CREATIVE VIDEO PRODUCTION & EDITING</div>
+
+          <h1>
+            VEXORA<br>
+            <span>CUTS.</span>
+          </h1>
+
+          <p class="hero-description">
+            We turn ordinary moments into extraordinary visuals.
+            Creative video editing, cinematic storytelling and AI-powered
+            content designed to make your brand stand out.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#portfolio" class="gold-button">Explore Our Work</a>
+            <a href="#contact" class="outline-button">Let's Connect</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom">CREATIVITY WITH AN IMPACT</div>
+    </section>
+
+    <!-- BRAND STRIP -->
+    <div class="brand-strip">
+      TURNING VISION INTO VISUALS
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container about-grid">
+
+        <div class="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=85"
+            alt="Professional video editing setup">
+        </div>
+
+        <div class="about-content">
+          <div class="section-label">WHO WE ARE</div>
+
+          <h2 class="section-title">
+            Beyond<br>
+            <span class="gold">The Frame.</span>
+          </h2>
+
+          <p>
+            VEXORA CUTS is a creative editing brand focused on powerful
+            storytelling and visually engaging content. We combine
+            creativity, technology and attention to detail to transform
+            ideas into memorable visuals.
+          </p>
+
+          <p>
+            From cinematic edits to social media content, every project
+            is crafted with a clear vision and a strong creative identity.
+          </p>
+
+          <div class="about-points">
+            <div class="about-point">
+              <h4>CREATIVITY</h4>
+              <span>Ideas into visuals</span>
+            </div>
+
+            <div class="about-point">
+              <h4>PRECISION</h4>
+              <span>Every frame matters</span>
+            </div>
+
+            <div class="about-point">
+              <h4>STORYTELLING</h4>
+              <span>Emotion through edits</span>
+            </div>
+
+            <div class="about-point">
+              <h4>IMPACT</h4>
+              <span>Content that stands out</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">WHAT WE DO</div>
+          <h2 class="section-title">Our <span class="gold">Services</span></h2>
+          <p class="section-description">
+            Creative solutions for individuals, creators and brands.
+            We make every visual experience meaningful.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <div class="service-card">
+            <div class="service-number">01</div>
+            <h3>Professional Video Editing</h3>
+            <p>
+              Clean cuts, cinematic colour grading, sound design and
+              professional storytelling for your videos.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-number">02</div>
+            <h3>Wedding Film Editing</h3>
+            <p>
+              Emotional wedding highlights, cinematic sequences and
+              memorable storytelling for special occasions.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-number">03</div>
+            <h3>Reels & Social Media</h3>
+            <p>
+              Engaging Instagram Reels, promotional edits and short-form
+              videos created to capture attention.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-number">04</div>
+            <h3>AI Video Creation</h3>
+            <p>
+              Creative AI-assisted visuals, promotional concepts and
+              unique video content for modern brands.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-number">05</div>
+            <h3>Event Video Editing</h3>
+            <p>
+              Professional event highlights and recap videos that
+              preserve the energy of every occasion.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-number">06</div>
+            <h3>Promotional Videos</h3>
+            <p>
+              Brand advertisements, product promotions and creative
+              campaigns designed to make an impression.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">SELECTED CREATIONS</div>
+          <h2 class="section-title">Our <span class="gold">Portfolio</span></h2>
+          <p class="section-description">
+            A showcase of creative direction, editing and visual storytelling.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+
+          <div class="portfolio-item">
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85"
+              alt="Wedding film editing">
+            <div class="portfolio-info">
+              <span>WEDDING FILMS</span>
+              <h3>Moments Forever</h3>
+            </div>
+          </div>
+
+          <div class="portfolio-item">
+            <img
+              src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=85"
+              alt="Cinematic video production">
+            <div class="portfolio-info">
+              <span>CINEMATIC EDITING</span>
+              <h3>Visual Stories</h3>
+            </div>
+          </div>
+
+          <div class="portfolio-item">
+            <img
+              src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=85"
+              alt="Creative video production">
+            <div class="portfolio-info">
+              <span>CREATIVE CONTENT</span>
+              <h3>Beyond Creativity</h3>
+            </div>
+          </div>
+
+          <div class="portfolio-item">
+            <img
+              src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85"
+              alt="Event photography and editing">
+            <div class="portfolio-info">
+              <span>EVENT HIGHLIGHTS</span>
+              <h3>Energy & Emotion</h3>
+            </div>
+          </div>
+
+          <div class="portfolio-item">
+            <img
+              src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=900&q=85"
+              alt="Promotional video visuals">
+            <div class="portfolio-info">
+              <span>BRAND PROMOTIONS</span>
+              <h3>Brand Identity</h3>
+            </div>
+          </div>
+
+          <div class="portfolio-item">
+            <img
+              src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=85"
+              alt="Digital content creation">
+            <div class="portfolio-info">
+              <span>AI VIDEO CREATION</span>
+              <h3>Future In Frames</h3>
+            </div>
+          </div>
+
+        </div>
+
+        <p class="portfolio-note">
+          Replace these sample images with your actual VEXORA CUTS projects.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- BRAND MESSAGE -->
+    <section class="showreel">
+      <div class="container">
+        <div class="section-label">THE VEXORA IDENTITY</div>
+
+        <h2>
+          NOT JUST<br>
+          <span>EDITS...</span>
+        </h2>
+
+        <p>IT'S AN IMPACT!</p>
+
+        <a href="#contact" class="gold-button">CREATE WITH US</a>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">HOW WE WORK</div>
+          <h2 class="section-title">Our <span class="gold">Process</span></h2>
+          <p class="section-description">
+            A simple and creative process from your first idea
+            to the final delivery.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <div class="process-card">
+            <span>01</span>
+            <h3>DISCOVER</h3>
+            <p>We understand your idea, requirements and creative vision.</p>
+          </div>
+
+          <div class="process-card">
+            <span>02</span>
+            <h3>CREATE</h3>
+            <p>We plan the edit and build the visual storytelling experience.</p>
+          </div>
+
+          <div class="process-card">
+            <span>03</span>
+            <h3>REFINE</h3>
+            <p>We polish the details, colours, sound and final presentation.</p>
+          </div>
+
+          <div class="process-card">
+            <span>04</span>
+            <h3>DELIVER</h3>
+            <p>Your finished creative project is delivered in the required format.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container contact-grid">
+
+        <div>
+          <div class="section-label">LET'S WORK TOGETHER</div>
+
+          <h2 class="section-title">
+            Let's Create<br>
+            <span class="gold">Something Great.</span>
+          </h2>
+
+          <p class="section-description">
+            Have a project in mind? Let's discuss your ideas and
+            create something worth remembering.
+          </p>
+
+          <div class="contact-details">
+
+            <div class="contact-detail">
+              <span>EMAIL</span>
+              <a href="mailto:your-vexoracuts@gmail.com">
+                your-vexoracuts@gmail.com
+              </a>
+            </div>
+
+            <div class="contact-detail">
+              <span>INSTAGRAM</span>
+              <a href="https://www.instagram.com/vexora.cuts_/" target="_blank">
+                @vexora.cuts_
+              </a>
+            </div>
+
+            <div class="contact-detail">
+              <span>LOCATION</span>
+              <p>Tiruppur, Tamil Nadu, India</p>
+            </div>
+
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <input type="text" id="name" placeholder="Your Name" required>
+          <input type="email" id="email" placeholder="Your Email" required>
+          <input type="text" id="service" placeholder="Service Required">
+          <textarea id="message" placeholder="Tell us about your project..." required></textarea>
+
+          <button type="submit" class="gold-button">
+            SEND ENQUIRY
+          </button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-top">
+
+        <div>
+          <a href="#home" class="logo">VEXORA <span>CUTS.</span></a>
+          <p class="footer-text">
+            Turning Vision Into Visuals.<br>
+            Not Just Edits. It's An Impact.
+          </p>
+        </div>
+
+        <div class="social-links">
+          <a href="https://www.instagram.com/YOUR_VEXORA_ID/" target="_blank">INSTAGRAM</a>
+          <a href="mailto:your-email@example.com">EMAIL</a>
+          <a href="#contact">CONTACT</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> VEXORA CUTS. All Rights Reserved.</p>
+        <p>DESIGNED WITH CREATIVITY.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- WHATSAPP -->
+  <a
+    class="whatsapp"
+    href="https://wa.me/8122465767"
+    target="_blank"
+    aria-label="Chat on WhatsApp">
+    ☎
+  </a>
+
+  <script>
+    // MOBILE NAVIGATION
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+      navLinks.classList.toggle("active");
+      menuToggle.textContent =
+        navLinks.classList.contains("active") ? "✕" : "☰";
+    });
+
+    // CLOSE MOBILE MENU AFTER CLICKING A LINK
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("active");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // CONTACT FORM - SEND ENQUIRY THROUGH WHATSAPP
+    const WHATSAPP_NUMBER = "8122465767";
+
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const service = document.getElementById("service").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const whatsappMessage =
+        "Hello VEXORA CUTS!%0A%0A" +
+        "Name: " + encodeURIComponent(name) + "%0A" +
+        "Email: " + encodeURIComponent(email) + "%0A" +
+        "Service: " + encodeURIComponent(service) + "%0A" +
+        "Project Details: " + encodeURIComponent(message);
+
+      if (WHATSAPP_NUMBER === "8122465767") {
+        alert("Please add your WhatsApp number in the website code first.");
+        return;
+      }
+
+      window.open(
+        "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + whatsappMessage,
+        "_blank"
+      );
+    });
+
+    // AUTOMATIC COPYRIGHT YEAR
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
